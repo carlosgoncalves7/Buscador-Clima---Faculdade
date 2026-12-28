@@ -1,8 +1,8 @@
-import { transformCurrentCity, transformData } from "./src/scripts/dataService.js";
+import { estruturarDadosCidadeAtual, estruturarDadosDiarios } from "./src/service/dataService.js";
 import { mostrarLoader, esconderLoader } from "./src/scripts/loader.js";
-import { buscarDadosClima } from "./src/scripts/climaService.js";
-import { Hero, CardsHero } from "./src/scripts/hero.js"
-import {WeekCards } from "./src/scripts/weekCards.js";
+import { buscarDadosClima } from "./src/service/climaService.js";
+import { Hero, CardsHero } from "./src/render/hero.js"
+import {WeekCards } from "./src/render/weekCards.js";
 
 const form = document.getElementById("formularioClima");
 const labelTemp = document.getElementById("label-temp");
@@ -29,16 +29,14 @@ form.addEventListener("submit", async (event) => {
     mostrarLoader();    
     try {
         
-        const {cidade, dataMeteo } = await buscarDadosClima(inputcidade)
-        const { current, current_units, daily } = dataMeteo
-
+        const {dataMeteo, cidade }  = (await buscarDadosClima(inputcidade)) || {}
+        const { current, current_units, daily } = dataMeteo || {}
         // Modelando os dados de clima semanais vindo da api e adicionando ao array
-        const previsaoSemanal = transformData(daily)
-        console.log(previsaoSemanal)
+        const previsaoSemanal = estruturarDadosDiarios(daily)
         // Modelando os dados de clima atual vindo da api
-        const weatherDay = transformCurrentCity(current, current_units, cidade)
-        //console.log("Atual: ", climateDay)
-        console.log(weatherDay)
+        const weatherDay = estruturarDadosCidadeAtual(current, current_units, cidade)
+
+        // console.log(weatherDay)
         // Criando o componente da hero dinamicamente
         Hero(weatherDay)
 
@@ -47,21 +45,11 @@ form.addEventListener("submit", async (event) => {
         WeekCards(previsaoSemanal)
         conditionsCurrent.innerHTML = weatherDay.details.map(CardsHero).join('')
 
-        //currentDay.details.forEach()
-        // if (previsaoSemanal) {
-        //     semanaBox.innerHTML = ""
-        // } else {
-        //     semanaBox.innerHTML = "<span class='error-semana'>Sem dados para exibir</span>"
-        //     console.log(previsaoSemanal)
-        //     return
-        // }
-
 
     } catch (error) {
         // O catch , captura aqui tanto o erro de servidor offline
         // Como captura os erros HTTPS que disparamos com o 'trow' acima 
-        console.error("Erro de conexão ou servidor fora do ar:", error.message);
-        console.log("Ocorreu um erro ao buscar os dados")
+        console.error(error.message);
     } finally {
         esconderLoader()
     }
