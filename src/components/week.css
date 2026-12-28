@@ -1,0 +1,83 @@
+.week-container {
+    display: flex;
+    flex-direction: column;
+
+    grid-column: span 2 / span 2;
+}
+
+.week-container .week-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.week-container .texto-semanal, 
+.conditions-container .texto-semanal {
+    font-size: 18px;
+    color: rgba(17, 17, 17, 0.80);
+
+    font-weight: 600;
+    line-height: 15.595px;
+    /* 100% */
+    letter-spacing: -0.39px;
+}
+
+.week-content .card-day {
+    width: 89px;
+    padding: 24px 14px;
+
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    justify-content: space-around;
+    align-items: center;
+
+    background-color: var(--blue-500);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow: var(--shadow-box);
+
+    transition: opacity .3s ease;
+    cursor: pointer;
+    
+    animation: cardIn 0.5s ease;
+}
+
+@keyframes cardIn {
+    0% {
+        opacity: 0.6;
+        transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}
+
+.card-day:hover {
+    opacity: 0.9;
+}
+
+.card-day .dia {
+    font-weight: 500;
+    font-size: 16px;
+    color: inherit;
+}
+
+.card-day img {
+    width: 40px;
+}
+
+.card-day .graus {
+    font-weight: 500;
+    font-size: 16px;
+    color: inherit;
+}
+
+.card-day .graus.min {
+    opacity: 0.8;
+}

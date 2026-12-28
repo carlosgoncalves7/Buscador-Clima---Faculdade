@@ -1,5 +1,5 @@
-.btn-pesquisa {
-    /* Medidas usando clamp para tamanhos de tela diferente */
+/* Medidas usando clamp para tamanhos de tela diferente */
+/* .btn-pesquisa {
     font-size: clamp(10px, 16px, 18px);
     padding: clamp(8px, 10px, 12px) clamp(10px, 16px, 18px);
     border-radius: clamp(6px, 25px, 35px);
@@ -11,7 +11,7 @@
     text-wrap: nowrap;
     font-weight: 600;
     color: #000;
-}
+} */
 
 
 .btn-historico {
@@ -42,8 +42,6 @@
     display: none;
     height: 25px;
 }
-
-
 
 .toggle-container {
     width: 80px;
